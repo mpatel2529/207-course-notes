@@ -26,6 +26,14 @@ public class FirstLetters {
      */
     public static String firstLetters(String words) {
         // TODO: complete
-        return "";
+        String str = words.substring(0,1);
+
+        for(int i = 1; i < words.length(); i++){
+            if (words.substring(i,i+1).equals(" ")){
+                str += words.substring(i+1, i+2);
+            }
+        }
+
+        return str;
     }
 }
