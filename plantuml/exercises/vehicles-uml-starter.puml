@@ -23,20 +23,20 @@ interface Chargeable {
 }
 
 abstract class Vehicle{
-   # make: String
-   + Vehicle(make: String) : void
-   + maxSpeed(): int
+   # make : String
+   + Vehicle(make: String)
+   + maxSpeed() : int
 }
 
 
 class Car extends Vehicle{
-   + Car(make: String) : void
+   + Car(make : String)
    + maxSpeed() : int
 }
 
 class ElectricCar extends Car implements Chargeable{
    - batteryLevel : int
-   + ElectricCar(make : String): void
+   + ElectricCar(make : String)
    + maxSpeed(): int
    + charge(): void
 
