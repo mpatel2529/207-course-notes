@@ -113,13 +113,13 @@ public class NumberTriangle {
 
     for (int i = 0; i < path.length(); i++){
       if (current.isLeaf()){
-        return this.root;
+        return current.root;
       } else {
         char let = path.charAt(i);
         if (let == 'l'){
-          current = this.left;
+          current = current.left;
         } else if (let == 'r'){
-          current = this.right;
+          current = current.right;
         }
 
       }
@@ -186,6 +186,7 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+    NumberTriangle[] previous = null;
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
@@ -201,6 +202,23 @@ public class NumberTriangle {
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+      String[] numbers = line.split(" ");
+      NumberTriangle[] current = new NumberTriangle[numbers.length];
+
+      for (int i = 0; i < numbers.length; i++) {
+        current[i] = new NumberTriangle(Integer.parseInt(numbers[i]));
+      }
+
+      if (previous == null) {
+        top = current[0];
+      } else {
+        for (int i = 0; i < previous.length; i++) {
+          previous[i].setLeft(current[i]);
+          previous[i].setRight(current[i + 1]);
+        }
+      }
+
+      previous = current;
 
       // read the next line
       line = br.readLine();
