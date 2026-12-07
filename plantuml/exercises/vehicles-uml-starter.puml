@@ -22,7 +22,7 @@ interface Chargeable {
   + charge() : void
 }
 
-abstract class Vehicle{
+abstract class Vehicle {
    # make : String
    + Vehicle(make: String)
    + maxSpeed() : int
@@ -37,7 +37,7 @@ class Car {
 Car    <|-- ElectricCar
 Chargeable <|.. ElectricCar
 
-class ElectricCar{
+class ElectricCar {
    - batteryLevel : int
    + ElectricCar(make : String)
    + maxSpeed(): int
